@@ -71,9 +71,8 @@ phases:
     - echo "Getting Github Commit"
     - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
     - IMAGE_TAG=${COMMIT_HASH:=latest}
-
     # Adding Status Check (Pending)
-    - STATUS=pending python "$GITHUB_STATUS_CHECK_FILE_PATH"
+    # - STATUS=pending python "$GITHUB_STATUS_CHECK_FILE_PATH"
 
   build:
     on-failure: ABORT
@@ -119,7 +118,7 @@ phases:
           python "$SCAN_REPORT_FILE_PATH"
 
           echo "Adding Git Status Check (Failed)"
-          STATUS=failure python "$GITHUB_STATUS_CHECK_FILE_PATH"
+          # STATUS=failure python "$GITHUB_STATUS_CHECK_FILE_PATH"
 
           # exit 1
         else
@@ -128,7 +127,7 @@ phases:
       fi
 
     # Adding Git Status Check (Success)
-    - STATUS=success python "$GITHUB_STATUS_CHECK_FILE_PATH"
+    # - STATUS=success python "$GITHUB_STATUS_CHECK_FILE_PATH"
 
     # Pushing docker image to ECR
     - docker tag $ECR_APP_REPO_URL:latest $ECR_APP_REPO_URL:$IMAGE_TAG
